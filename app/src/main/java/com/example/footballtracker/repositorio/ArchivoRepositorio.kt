@@ -7,6 +7,7 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -17,7 +18,9 @@ class ArchivoRepositorio(
 
     suspend fun exportarPartidos(destino: Uri) = withContext(Dispatchers.IO) {
         val partidos = partidoRepositorio.obtenerPartidosConEquipo()
-        val formatoFecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        val formatoFecha = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
 
         val salida = context.contentResolver.openOutputStream(destino)
             ?: throw IOException("No se pudo abrir el fichero de destino")

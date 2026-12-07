@@ -4,7 +4,6 @@
     <string name="accion_registrar_partido">Registrar partido</string>
     <string name="accion_ver_historial">Ver historial</string>
     <string name="titulo_registro">Registrar partido</string>
-    <string name="registro_provisional">Pantalla de registro pendiente de implementar.</string>
     <string name="titulo_historial">Historial</string>
     <string name="historial_provisional">Pantalla de historial pendiente de implementar.</string>
     <string name="historial_manual">La visualización y el filtrado del historial se desarrollarán manualmente.</string>
@@ -38,4 +37,27 @@
 
     <string name="exportacion_correcta">Historial exportado correctamente.</string>
     <string name="exportacion_error">No se pudo exportar el historial.</string>
+
+    <string name="datos_partido">Datos del partido</string>
+    <string name="seleccionar_rival">Seleccionar rival</string>
+    <string name="cargando_equipos">Cargando equipos…</string>
+    <string name="seleccionar_fecha">Seleccionar fecha</string>
+    <string name="error_fecha_futura">La fecha no puede ser futura.</string>
+    <string name="condicion_partido">Condición</string>
+    <string name="local">Local</string>
+    <string name="visitante">Visitante</string>
+    <string name="goles_favor">Goles a favor</string>
+    <string name="goles_contra">Goles en contra</string>
+    <string name="error_goles">Introduce un número entero mayor o igual que cero.</string>
+    <string name="resultado">Resultado</string>
+    <string name="resultado_victoria">Victoria</string>
+    <string name="resultado_empate">Empate</string>
+    <string name="resultado_derrota">Derrota</string>
+    <string name="resultado_pendiente">Pendiente</string>
+    <string name="accion_guardar_partido">Guardar partido</string>
+    <string name="confirmar_guardado_titulo">Confirmar partido</string>
+    <string name="confirmar_guardado_mensaje">¿Deseas guardar el partido contra %1$s con resultado %2$d-%3$d?</string>
+    <string name="accion_confirmar">Confirmar</string>
+    <string name="accion_aceptar">Aceptar</string>
+    <string name="registro_error_guardado">No se pudo guardar el partido.</string>
 </resources>

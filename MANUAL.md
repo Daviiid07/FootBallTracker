@@ -147,6 +147,36 @@ La interfaz se diseñó utilizando tarjetas, componentes de Material 3 y un esti
 
 Durante este paso no se produjeron errores de compilación. Tanto la compilación como las pruebas unitarias existentes finalizaron correctamente.
 
+#### 3.5.7. Registro de partidos
+
+Solicité a OpenCode que implementara el séptimo paso del plan, correspondiente al registro de nuevos partidos.
+
+El agente creó `RegistroUiState`, `RegistroViewModel` y su factoría, además de implementar la interfaz del formulario.
+
+Se incorporó un menú desplegable para seleccionar el equipo rival, un selector de fecha, controles para indicar si el partido se juega como local o visitante y campos para introducir los goles a favor y en contra.
+
+También se implementaron las validaciones necesarias para impedir el registro de partidos con campos vacíos, goles negativos, valores no enteros o fechas futuras.
+
+Antes de almacenar un partido en Room, se muestra un diálogo de confirmación. Además, el resultado se calcula automáticamente y el último rival seleccionado se almacena mediante DataStore.
+
+Los datos del formulario se gestionan mediante el ViewModel para conservarlos durante los cambios de configuración del dispositivo.
+
+Durante este paso no se produjeron errores de compilación. Tanto la compilación como las pruebas unitarias existentes finalizaron correctamente.
+
+Al ejecutar la aplicación desde Android Studio apareció un error relacionado con las instantáneas de la compilación incremental de Gradle: `Number of loaded files in snapshots differs`.
+
+Para solucionarlo, detuve los procesos de Gradle, limpié el proyecto y volví a compilarlo mediante los siguientes comandos:
+
+```powershell
+.\gradlew.bat --stop
+.\gradlew.bat clean
+.\gradlew.bat assembleDebug
+```
+
+Después, sincronicé nuevamente el proyecto con Gradle y ejecuté la aplicación.
+
+El problema quedó resuelto sin necesidad de modificar el código ni las dependencias. Comprobé el funcionamiento de la aplicación en el emulador y verifiqué que funcionaba correctamente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.

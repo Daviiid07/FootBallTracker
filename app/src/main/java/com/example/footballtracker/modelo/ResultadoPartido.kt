@@ -8,7 +8,11 @@ enum class ResultadoPartido {
     DERROTA
 }
 
-fun Partido.resultado(): ResultadoPartido = when {
+fun Partido.resultado(): ResultadoPartido {
+    return resultadoPartido(golesFavor, golesContra)
+}
+
+fun resultadoPartido(golesFavor: Int, golesContra: Int): ResultadoPartido = when {
     golesFavor > golesContra -> ResultadoPartido.VICTORIA
     golesFavor < golesContra -> ResultadoPartido.DERROTA
     else -> ResultadoPartido.EMPATE
