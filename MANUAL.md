@@ -193,6 +193,26 @@ Durante este paso apareció un aviso del compilador relacionado con una rama red
 
 Finalmente, tanto la compilación como las pruebas unitarias existentes finalizaron correctamente. Las pruebas de modificación y eliminación desde el historial quedan pendientes de la implementación manual de dicha pantalla.
 
+#### 3.5.9. Verificación final
+
+Solicité a OpenCode que realizara una revisión final del proyecto, comprobando el cumplimiento de los requisitos de `ESPECIFICACION.md` y las instrucciones de `AGENTS.md`.
+
+El agente revisó la arquitectura, los sistemas de almacenamiento, la navegación, las dependencias y las funcionalidades implementadas.
+
+La compilación y las pruebas unitarias existentes finalizaron correctamente mediante el comando:
+
+```powershell
+.\gradlew.bat clean assembleDebug test
+```
+
+También se comprobó que KSP generaba correctamente las clases de Room y que el fichero `equipos.csv` estaba incluido en el APK.
+
+No se ejecutaron las pruebas instrumentadas debido a que el agente no disponía de ADB en su entorno. Las comprobaciones funcionales completas se realizarán manualmente en el emulador.
+
+La revisión confirmó que la visualización, ordenación y filtrado del historial, así como la integración de las acciones de edición y eliminación desde dicha pantalla, permanecían pendientes para mi desarrollo manual.
+
+Con este paso finalizó la fase de desarrollo planificada con inteligencia artificial.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.

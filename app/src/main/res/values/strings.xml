@@ -9,6 +9,7 @@
     <string name="historial_manual">La visualización y el filtrado del historial se desarrollarán manualmente.</string>
     <string name="accion_volver">Volver</string>
 
+    <string name="icono_futbol" translatable="false">⚽</string>
     <string name="tu_equipo">Tu equipo</string>
     <string name="nombre_equipo_por_defecto">Mi equipo</string>
     <string name="estadisticas_titulo">Estadísticas</string>

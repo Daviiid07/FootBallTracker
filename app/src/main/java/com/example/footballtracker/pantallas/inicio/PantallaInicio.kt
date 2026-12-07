@@ -309,7 +309,7 @@ private fun TarjetaEquipo(nombre: String) {
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = "⚽",
+                text = stringResource(R.string.icono_futbol),
                 fontSize = 40.sp
             )
             Column {
