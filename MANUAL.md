@@ -88,6 +88,23 @@ Durante la revisión, Android Studio mostraba errores en los imports y las anota
 
 Grabé el clip 3 durante la revisión de los cambios y decidí mantener la implementación realizada por el agente.
 
+#### 3.5.3. Repositorios, DataStore, CSV y AppContainer
+
+Solicité a OpenCode que implementara el tercer paso del plan, correspondiente a los repositorios y a los sistemas de almacenamiento de la aplicación.
+
+El agente creó los siguientes repositorios:
+
+- `PreferenciasRepositorio`: gestión del nombre del equipo, último rival seleccionado y tema de la aplicación mediante DataStore.
+- `EquipoRepositorio`: consulta de equipos e importación inicial desde un fichero CSV.
+- `PartidoRepositorio`: gestión de los partidos almacenados en Room y cálculo de estadísticas.
+- `ArchivoRepositorio`: exportación del historial de partidos a un fichero CSV.
+
+También creó el fichero `equipos.csv` con 15 equipos, el `AppContainer` para centralizar las dependencias y la clase `AplicacionFootballTracker` para inicializar el contenedor y realizar la carga inicial de los equipos.
+
+La lectura y escritura de ficheros se realiza fuera del hilo principal mediante `Dispatchers.IO`.
+
+Durante este paso no se produjeron errores de compilación y el proyecto compiló correctamente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.
