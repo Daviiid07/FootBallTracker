@@ -76,6 +76,18 @@ El agente actualizó KSP de la versión `2.2.10-2.0.2` a la versión `2.3.15`, m
 
 También aparecieron avisos relacionados con JDK 25 y el empaquetado de librerías nativas, que no impidieron la compilación del proyecto.
 
+#### 3.5.2. Modelo de datos y Room
+
+Solicité a OpenCode que implementara el segundo paso del plan, correspondiente al modelo de datos y la base de datos Room.
+
+El agente creó las entidades `Equipo` y `Partido`, sus correspondientes DAO y la clase de la base de datos.
+
+Revisé los cambios mediante `/diff`, comprobando los atributos de las entidades, las claves primarias y foráneas, las consultas mediante `Flow` y las operaciones de escritura mediante funciones `suspend`.
+
+Durante la revisión, Android Studio mostraba errores en los imports y las anotaciones de Room. El problema se debía a que las dependencias de Gradle no estaban sincronizadas. Tras sincronizar el proyecto, los errores desaparecieron sin necesidad de modificar el código generado.
+
+Grabé el clip 3 durante la revisión de los cambios y decidí mantener la implementación realizada por el agente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.
