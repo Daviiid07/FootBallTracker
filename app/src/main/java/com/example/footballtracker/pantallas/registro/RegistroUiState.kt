@@ -7,16 +7,21 @@ import java.util.Calendar
 import java.util.TimeZone
 
 data class RegistroUiState(
+    val partidoId: Int? = null,
     val equipos: List<Equipo> = emptyList(),
     val equipoRivalId: Int? = null,
     val fecha: Long? = null,
     val esLocal: Boolean = true,
     val golesFavor: String = "",
     val golesContra: String = "",
+    val cargando: Boolean = false,
     val dialogoConfirmacionVisible: Boolean = false,
     val guardando: Boolean = false,
     val mensaje: MensajeRegistro? = null
 ) {
+
+    val esEdicion: Boolean
+        get() = partidoId != null
 
     val equipoRival: Equipo?
         get() = equipos.firstOrNull { equipo -> equipo.id == equipoRivalId }
@@ -38,14 +43,16 @@ data class RegistroUiState(
         }
 
     val puedeGuardar: Boolean
-        get() = equipoRivalId != null &&
+        get() = !cargando &&
+            equipoRivalId != null &&
             fechaValida &&
             golesFavorNumero != null &&
             golesContraNumero != null
 }
 
 enum class MensajeRegistro {
-    ERROR_GUARDADO
+    ERROR_GUARDADO,
+    ERROR_CARGA
 }
 
 internal fun esFechaFutura(fecha: Long): Boolean {

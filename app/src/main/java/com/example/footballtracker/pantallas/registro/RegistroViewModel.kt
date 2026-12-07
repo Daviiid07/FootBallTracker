@@ -20,10 +20,16 @@ import kotlinx.coroutines.launch
 class RegistroViewModel(
     private val equipoRepositorio: EquipoRepositorio,
     private val partidoRepositorio: PartidoRepositorio,
-    private val preferenciasRepositorio: PreferenciasRepositorio
+    private val preferenciasRepositorio: PreferenciasRepositorio,
+    private val partidoId: Int?
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(RegistroUiState())
+    private val _uiState = MutableStateFlow(
+        RegistroUiState(
+            partidoId = partidoId,
+            cargando = partidoId != null
+        )
+    )
     val uiState: StateFlow<RegistroUiState> = _uiState.asStateFlow()
 
     private val canalEventos = Channel<EventoRegistro>(Channel.BUFFERED)
@@ -38,6 +44,40 @@ class RegistroViewModel(
             }
         }
 
+        if (partidoId != null) {
+            cargarPartido(partidoId)
+        } else {
+            cargarUltimoRival()
+        }
+    }
+
+    private fun cargarPartido(id: Int) {
+        viewModelScope.launch {
+            val partido = partidoRepositorio.obtenerPartido(id)
+            if (partido == null) {
+                _uiState.update { estado ->
+                    estado.copy(
+                        cargando = false,
+                        mensaje = MensajeRegistro.ERROR_CARGA
+                    )
+                }
+                return@launch
+            }
+
+            _uiState.update { estado ->
+                estado.copy(
+                    equipoRivalId = partido.equipoRivalId,
+                    fecha = partido.fecha,
+                    esLocal = partido.esLocal,
+                    golesFavor = partido.golesFavor.toString(),
+                    golesContra = partido.golesContra.toString(),
+                    cargando = false
+                )
+            }
+        }
+    }
+
+    private fun cargarUltimoRival() {
         viewModelScope.launch {
             val ultimoRivalId = preferenciasRepositorio.ultimoRivalId.first()
             if (ultimoRivalId != null) {
@@ -107,6 +147,7 @@ class RegistroViewModel(
         }
 
         val partido = Partido(
+            id = estado.partidoId ?: 0,
             equipoRivalId = estado.equipoRivalId ?: return,
             fecha = estado.fecha ?: return,
             esLocal = estado.esLocal,
@@ -123,7 +164,11 @@ class RegistroViewModel(
             }
 
             try {
-                partidoRepositorio.insertarPartido(partido)
+                if (estado.esEdicion) {
+                    partidoRepositorio.actualizarPartido(partido)
+                } else {
+                    partidoRepositorio.insertarPartido(partido)
+                }
                 preferenciasRepositorio.guardarUltimoRivalId(partido.equipoRivalId)
                 canalEventos.send(EventoRegistro.PARTIDO_GUARDADO)
             } catch (error: Exception) {
@@ -148,7 +193,10 @@ enum class EventoRegistro {
     PARTIDO_GUARDADO
 }
 
-class RegistroViewModelFactory(appContainer: AppContainer) : ViewModelProvider.Factory {
+class RegistroViewModelFactory(
+    appContainer: AppContainer,
+    private val partidoId: Int?
+) : ViewModelProvider.Factory {
 
     private val equipoRepositorio = appContainer.equipoRepositorio
     private val partidoRepositorio = appContainer.partidoRepositorio
@@ -160,7 +208,8 @@ class RegistroViewModelFactory(appContainer: AppContainer) : ViewModelProvider.F
             return RegistroViewModel(
                 equipoRepositorio = equipoRepositorio,
                 partidoRepositorio = partidoRepositorio,
-                preferenciasRepositorio = preferenciasRepositorio
+                preferenciasRepositorio = preferenciasRepositorio,
+                partidoId = partidoId
             ) as T
         }
 

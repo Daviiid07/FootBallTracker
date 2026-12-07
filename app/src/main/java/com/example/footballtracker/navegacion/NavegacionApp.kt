@@ -37,8 +37,13 @@ fun NavegacionApp() {
                     defaultValue = -1
                 }
             )
-        ) {
+        ) { entrada ->
+            val partidoId = entrada.arguments
+                ?.getInt(Rutas.ARGUMENTO_PARTIDO_ID)
+                ?.takeIf { id -> id >= 0 }
+
             PantallaRegistro(
+                partidoId = partidoId,
                 alVolver = {
                     navController.popBackStack()
                 }

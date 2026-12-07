@@ -177,6 +177,22 @@ Después, sincronicé nuevamente el proyecto con Gradle y ejecuté la aplicació
 
 El problema quedó resuelto sin necesidad de modificar el código ni las dependencias. Comprobé el funcionamiento de la aplicación en el emulador y verifiqué que funcionaba correctamente.
 
+#### 3.5.8. Modificación y eliminación de partidos
+
+Solicité a OpenCode que implementara el octavo paso del plan, correspondiente a la modificación y eliminación de partidos.
+
+El agente reutilizó la pantalla de registro para permitir la edición de partidos existentes. Para ello, modificó la navegación, el ViewModel y el UiState, incorporando el identificador del partido que se desea editar.
+
+En el modo edición, se recuperan los datos del partido almacenado en Room, se rellenan los campos del formulario y se actualiza el registro existente en lugar de insertar uno nuevo.
+
+Para la eliminación de partidos, se mantuvieron las operaciones disponibles en el DAO y el repositorio y se creó un diálogo de confirmación reutilizable.
+
+La conexión de estas funcionalidades con la pantalla del historial quedó pendiente para mi desarrollo manual.
+
+Durante este paso apareció un aviso del compilador relacionado con una rama redundante en una expresión `when`. El agente corrigió el aviso utilizando una variable local.
+
+Finalmente, tanto la compilación como las pruebas unitarias existentes finalizaron correctamente. Las pruebas de modificación y eliminación desde el historial quedan pendientes de la implementación manual de dicha pantalla.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.

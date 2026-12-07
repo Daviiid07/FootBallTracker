@@ -26,6 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -64,13 +65,27 @@ import java.util.TimeZone
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PantallaRegistro(alVolver: () -> Unit) {
+fun PantallaRegistro(
+    partidoId: Int? = null,
+    alVolver: () -> Unit
+) {
     val contexto = LocalContext.current.applicationContext as AplicacionFootballTracker
-    val fabrica = remember(contexto) {
-        RegistroViewModelFactory(contexto.appContainer)
+    val fabrica = remember(contexto, partidoId) {
+        RegistroViewModelFactory(contexto.appContainer, partidoId)
     }
     val registroViewModel: RegistroViewModel = viewModel(factory = fabrica)
     val uiState by registroViewModel.uiState.collectAsStateWithLifecycle()
+
+    val tituloPantalla = if (uiState.esEdicion) {
+        stringResource(R.string.titulo_editar_partido)
+    } else {
+        stringResource(R.string.titulo_registro)
+    }
+    val textoGuardar = if (uiState.esEdicion) {
+        stringResource(R.string.accion_guardar_cambios)
+    } else {
+        stringResource(R.string.accion_guardar_partido)
+    }
 
     val snackbarHostState = remember { SnackbarHostState() }
     var menuRivalAbierto by remember { mutableStateOf(false) }
@@ -84,9 +99,15 @@ fun PantallaRegistro(alVolver: () -> Unit) {
         }
     }
 
-    val textoError = stringResource(R.string.registro_error_guardado)
+    val textoErrorGuardado = stringResource(R.string.registro_error_guardado)
+    val textoErrorCarga = stringResource(R.string.registro_error_carga)
     LaunchedEffect(uiState.mensaje) {
-        if (uiState.mensaje != null) {
+        val mensaje = uiState.mensaje
+        if (mensaje != null) {
+            val textoError = when (mensaje) {
+                MensajeRegistro.ERROR_GUARDADO -> textoErrorGuardado
+                MensajeRegistro.ERROR_CARGA -> textoErrorCarga
+            }
             snackbarHostState.showSnackbar(textoError)
             registroViewModel.mensajeMostrado()
         }
@@ -99,7 +120,7 @@ fun PantallaRegistro(alVolver: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = {
-                    Text(text = stringResource(R.string.titulo_registro))
+                    Text(text = tituloPantalla)
                 },
                 navigationIcon = {
                     IconButton(onClick = alVolver) {
@@ -121,6 +142,10 @@ fun PantallaRegistro(alVolver: () -> Unit) {
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            if (uiState.cargando) {
+                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            }
+
             Card(
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -276,7 +301,7 @@ fun PantallaRegistro(alVolver: () -> Unit) {
                 enabled = uiState.puedeGuardar && !uiState.guardando,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(text = stringResource(R.string.accion_guardar_partido))
+                Text(text = textoGuardar)
             }
         }
     }
@@ -321,12 +346,24 @@ fun PantallaRegistro(alVolver: () -> Unit) {
         AlertDialog(
             onDismissRequest = registroViewModel::ocultarConfirmacion,
             title = {
-                Text(text = stringResource(R.string.confirmar_guardado_titulo))
+                Text(
+                    text = stringResource(
+                        if (uiState.esEdicion) {
+                            R.string.confirmar_cambios_titulo
+                        } else {
+                            R.string.confirmar_guardado_titulo
+                        }
+                    )
+                )
             },
             text = {
                 Text(
                     text = stringResource(
-                        R.string.confirmar_guardado_mensaje,
+                        if (uiState.esEdicion) {
+                            R.string.confirmar_cambios_mensaje
+                        } else {
+                            R.string.confirmar_guardado_mensaje
+                        },
                         uiState.equipoRival?.nombre.orEmpty(),
                         uiState.golesFavorNumero ?: 0,
                         uiState.golesContraNumero ?: 0

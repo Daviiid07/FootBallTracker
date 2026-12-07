@@ -60,4 +60,14 @@
     <string name="accion_confirmar">Confirmar</string>
     <string name="accion_aceptar">Aceptar</string>
     <string name="registro_error_guardado">No se pudo guardar el partido.</string>
+    <string name="registro_error_carga">No se pudo cargar el partido.</string>
+
+    <string name="titulo_editar_partido">Editar partido</string>
+    <string name="accion_guardar_cambios">Guardar cambios</string>
+    <string name="confirmar_cambios_titulo">Confirmar cambios</string>
+    <string name="confirmar_cambios_mensaje">¿Deseas guardar los cambios del partido contra %1$s con resultado %2$d-%3$d?</string>
+
+    <string name="eliminar_partido_titulo">Eliminar partido</string>
+    <string name="eliminar_partido_mensaje">¿Seguro que quieres eliminar el partido contra %1$s? Esta acción no se puede deshacer.</string>
+    <string name="accion_eliminar">Eliminar</string>
 </resources>
