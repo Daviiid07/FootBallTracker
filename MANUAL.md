@@ -117,6 +117,20 @@ La interfaz para cambiar el tema se implementará posteriormente en el menú de 
 
 Durante este paso no se produjeron errores y el proyecto compiló correctamente.
 
+#### 3.5.5. Navegación y pantalla provisional del historial
+
+Solicité a OpenCode que implementara el quinto paso del plan, correspondiente a la navegación entre las pantallas de la aplicación.
+
+El agente creó las rutas de inicio, registro e historial, utilizando NavHost y NavController para gestionar la navegación. También creó las pantallas provisionales y añadió las flechas de regreso.
+
+Se respetó la restricción del desarrollo manual, dejando la pantalla del historial sin ViewModel, UiState, listado de partidos, ordenación ni filtros.
+
+Durante la compilación apareció un error al utilizar el icono de la flecha de regreso, debido a que el proyecto no incluía la dependencia `material-icons-core`.
+
+El agente solucionó el problema añadiendo dicha dependencia al catálogo de versiones y al fichero de configuración del módulo.
+
+Finalmente, el proyecto compiló correctamente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.

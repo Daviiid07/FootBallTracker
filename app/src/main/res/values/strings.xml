@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Football Tracker</string>
+    <string name="titulo_inicio">Football Tracker</string>
+    <string name="inicio_provisional">Pantalla de inicio pendiente de implementar.</string>
+    <string name="accion_registrar_partido">Registrar partido</string>
+    <string name="accion_ver_historial">Ver historial</string>
+    <string name="titulo_registro">Registrar partido</string>
+    <string name="registro_provisional">Pantalla de registro pendiente de implementar.</string>
+    <string name="titulo_historial">Historial</string>
+    <string name="historial_provisional">Pantalla de historial pendiente de implementar.</string>
+    <string name="historial_manual">La visualización y el filtrado del historial se desarrollarán manualmente.</string>
+    <string name="accion_volver">Volver</string>
 </resources>
