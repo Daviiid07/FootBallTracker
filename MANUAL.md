@@ -30,6 +30,12 @@ Creé un repositorio Git y realicé el primer commit antes de comenzar a trabaja
 
 ### 3.3. Configuración de AGENTS.md
 
+Utilicé el comando /init de OpenCode para generar el fichero AGENTS.md a partir de la estructura del proyecto y de su especificación.
+
+Tras revisar el fichero generado, adapté las instrucciones al castellano y añadí normas para mantener un código sencillo, respetar la arquitectura trabajada en clase y desarrollar el proyecto siguiendo el plan de implementación.
+
+También mantuve la restricción que impide a la inteligencia artificial implementar la visualización y el filtrado del historial de partidos, ya que esta funcionalidad será desarrollada manualmente.
+
 ### 3.4. Planificación del desarrollo
 
 ### 3.5. Implementación
