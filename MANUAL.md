@@ -4,9 +4,53 @@
 
 ### 1.1. Equipo utilizado
 
+Para el desarrollo de la aplicación he utilizado un ordenador portátil
+MSI Thin GF63 12VE-021XES con las siguientes características:
+
+| Componente | Características |
+|---|---|
+| Procesador | Intel Core i7-12650H |
+| Memoria RAM | 16 GB |
+| Tarjeta gráfica | NVIDIA GeForce RTX 4050 |
+| Sistema operativo | Windows 11 |
+
 ### 1.2. Herramientas de desarrollo
 
+Las herramientas y tecnologías utilizadas durante el proyecto han sido:
+
+- **Android Studio:** entorno de desarrollo.
+- **Kotlin:** lenguaje de programación.
+- **Jetpack Compose:** desarrollo de interfaces gráficas.
+- **Gradle:** gestión de dependencias y compilación.
+- **Git y GitHub:** control de versiones y alojamiento del repositorio.
+- **OpenCode:** agente de inteligencia artificial utilizado para el desarrollo.
+- **Ollama:** ejecución y prueba inicial del modelo de IA local.
+
 ### 1.3. Configuración de OpenCode y modelo de IA
+
+Inicialmente, instalé Ollama y descargué el modelo Qwen3 8B mediante
+el siguiente comando:
+
+`ollama pull qwen3:8b`
+
+Amplié el contexto del modelo a 32.768 tokens para aumentar la cantidad
+de información que puede procesar.
+
+Utilicé los siguientes comandos para comprobar su funcionamiento:
+
+- `ollama list`: muestra los modelos instalados localmente.
+- `ollama ps`: muestra los modelos cargados en memoria, la distribución
+  entre CPU y GPU y el tamaño del contexto asignado.
+
+Conecté Ollama con OpenCode y comprobé el funcionamiento del modelo local.
+El tiempo aproximado de respuesta fue de [completar].
+
+Para el desarrollo de Football Tracker decidí utilizar el modelo
+**DeepSeek V4.1 Flash Free**, disponible en OpenCode, dejando Qwen3
+exclusivamente para la comprobación inicial del entorno local.
+
+El proceso de configuración y comprobación del entorno quedó registrado
+en el clip 1.
 
 ## 2. Especificación
 
