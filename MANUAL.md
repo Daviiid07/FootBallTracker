@@ -131,6 +131,22 @@ El agente solucionó el problema añadiendo dicha dependencia al catálogo de ve
 
 Finalmente, el proyecto compiló correctamente.
 
+#### 3.5.6. Pantalla de inicio
+
+Solicité a OpenCode que implementara el sexto paso del plan, correspondiente a la pantalla principal de la aplicación.
+
+El agente creó `InicioUiState`, `InicioViewModel` y su factoría, además de completar la interfaz de la pantalla de inicio.
+
+El ViewModel obtiene mediante Flow el nombre del equipo, el tema seleccionado y las estadísticas calculadas a partir de los partidos almacenados en Room.
+
+Se incorporó un menú de opciones que permite cambiar el nombre del equipo, modificar el tema de la aplicación y exportar el historial a un fichero CSV mediante el selector de archivos de Android.
+
+También se añadieron mensajes mediante Snackbar para informar del resultado de la exportación.
+
+La interfaz se diseñó utilizando tarjetas, componentes de Material 3 y un estilo visual relacionado con el fútbol. Todos los textos se definieron en `strings.xml`.
+
+Durante este paso no se produjeron errores de compilación. Tanto la compilación como las pruebas unitarias existentes finalizaron correctamente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.

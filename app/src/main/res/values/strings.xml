@@ -1,7 +1,6 @@
 <resources>
     <string name="app_name">Football Tracker</string>
     <string name="titulo_inicio">Football Tracker</string>
-    <string name="inicio_provisional">Pantalla de inicio pendiente de implementar.</string>
     <string name="accion_registrar_partido">Registrar partido</string>
     <string name="accion_ver_historial">Ver historial</string>
     <string name="titulo_registro">Registrar partido</string>
@@ -10,4 +9,33 @@
     <string name="historial_provisional">Pantalla de historial pendiente de implementar.</string>
     <string name="historial_manual">La visualización y el filtrado del historial se desarrollarán manualmente.</string>
     <string name="accion_volver">Volver</string>
+
+    <string name="tu_equipo">Tu equipo</string>
+    <string name="nombre_equipo_por_defecto">Mi equipo</string>
+    <string name="estadisticas_titulo">Estadísticas</string>
+    <string name="estadistica_partidos">Partidos</string>
+    <string name="estadistica_victorias">Victorias</string>
+    <string name="estadistica_empates">Empates</string>
+    <string name="estadistica_derrotas">Derrotas</string>
+    <string name="estadistica_goles_favor">Goles a favor</string>
+    <string name="estadistica_goles_contra">Goles en contra</string>
+    <string name="estadistica_diferencia_goles">Diferencia de goles</string>
+    <string name="estadistica_porcentaje_victorias">% victorias</string>
+
+    <string name="accion_mas_opciones">Más opciones</string>
+    <string name="menu_cambiar_nombre">Cambiar nombre del equipo</string>
+    <string name="menu_cambiar_tema">Cambiar tema</string>
+    <string name="menu_exportar_historial">Exportar historial</string>
+    <string name="cambiar_nombre_equipo">Nombre del equipo</string>
+    <string name="accion_guardar">Guardar</string>
+    <string name="accion_cancelar">Cancelar</string>
+    <string name="accion_cerrar">Cerrar</string>
+
+    <string name="titulo_dialogo_tema">Tema de la aplicación</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_oscuro">Oscuro</string>
+    <string name="tema_sistema">Predeterminado del sistema</string>
+
+    <string name="exportacion_correcta">Historial exportado correctamente.</string>
+    <string name="exportacion_error">No se pudo exportar el historial.</string>
 </resources>
