@@ -38,6 +38,28 @@ También mantuve la restricción que impide a la inteligencia artificial impleme
 
 ### 3.4. Planificación del desarrollo
 
+Utilicé OpenCode en modo Plan con el modelo DeepSeek V4.1 Flash Free, proporcionando el fichero `ESPECIFICACION.md` como referencia y solicitando que respetara las instrucciones de `AGENTS.md`.
+
+Antes de generar el plan, el agente me realizó varias preguntas sobre la organización de los paquetes, la exportación del CSV, los equipos iniciales, la pantalla provisional del historial, la modificación y eliminación de partidos y las pruebas.
+
+Decidí organizar los paquetes en castellano, utilizar el selector de archivos de Android para exportar el CSV, incluir un listado inicial de equipos y realizar las pruebas manualmente.
+
+El agente generó un plan dividido en nueve pasos:
+
+1. Dependencias y KSP.
+2. Modelo de datos y Room.
+3. Repositorios, DataStore, CSV y AppContainer.
+4. Tema persistente.
+5. Navegación y pantalla provisional del historial.
+6. Pantalla de inicio.
+7. Registro de partidos.
+8. Modificación y eliminación.
+9. Verificación final.
+
+El plan respeta la funcionalidad reservada al desarrollo manual. La IA preparará el acceso a los datos y la navegación, pero no implementará la visualización, ordenación ni filtrado del historial.
+
+Grabé el clip 2 durante el proceso de planificación y exporté la sesión de OpenCode.
+
 ### 3.5. Implementación
 
 ## 4. Funcionalidad hecha a mano
