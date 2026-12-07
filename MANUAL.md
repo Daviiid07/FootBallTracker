@@ -62,6 +62,20 @@ Grabé el clip 2 durante el proceso de planificación y exporté la sesión de O
 
 ### 3.5. Implementación
 
+#### 3.5.1. Dependencias y KSP
+
+Solicité a OpenCode que comenzara la implementación del proyecto siguiendo el plan aprobado.
+
+El agente incorporó las dependencias necesarias para Room, DataStore Preferences, Navigation Compose y Lifecycle, además de configurar KSP para la generación automática del código de Room.
+
+Durante la compilación apareció un error de compatibilidad entre KSP y el Kotlin integrado de AGP 9. Inicialmente, el agente solucionó el problema añadiendo la propiedad `android.disallowKotlinSourceSets=false` en `gradle.properties`.
+
+Tras revisar esta solución, solicité al agente que buscara una alternativa que no necesitara utilizar dicha propiedad experimental.
+
+El agente actualizó KSP de la versión `2.2.10-2.0.2` a la versión `2.3.15`, manteniendo las versiones del resto de las dependencias.
+
+También aparecieron avisos relacionados con JDK 25 y el empaquetado de librerías nativas, que no impidieron la compilación del proyecto.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.
