@@ -105,6 +105,18 @@ La lectura y escritura de ficheros se realiza fuera del hilo principal mediante 
 
 Durante este paso no se produjeron errores de compilación y el proyecto compiló correctamente.
 
+#### 3.5.4. Tema persistente
+
+Solicité a OpenCode que implementara el cuarto paso del plan, correspondiente a la configuración del tema de la aplicación mediante DataStore.
+
+El agente modificó `MainActivity.kt` para obtener el AppContainer y observar la preferencia del tema mediante `Flow` y `collectAsStateWithLifecycle()`.
+
+Se contemplaron tres opciones: modo claro, modo oscuro y tema predeterminado del sistema. La preferencia seleccionada se utiliza para configurar `FootballTrackerTheme`.
+
+La interfaz para cambiar el tema se implementará posteriormente en el menú de opciones de la pantalla principal.
+
+Durante este paso no se produjeron errores y el proyecto compiló correctamente.
+
 ## 4. Funcionalidad hecha a mano
 
 La funcionalidad seleccionada para desarrollar manualmente es la visualización y el filtrado del historial de partidos.
