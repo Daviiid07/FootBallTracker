@@ -9,12 +9,13 @@
 
 ## Restricción: funcionalidad manual
 
-Las funcionalidades 6 y 7 de la especificación, correspondientes a la visualización y el filtrado del historial de partidos, serán desarrolladas manualmente por el alumno sin ayuda de inteligencia artificial.
+Los requisitos RF-07 y RF-08 de `ESPECIFICACION.md` (antiguas funcionalidades 6 y 7), correspondientes a la visualización, ordenación y filtrado del historial de partidos, serán desarrollados manualmente por el alumno sin ayuda de inteligencia artificial.
 
 - No implementar el ViewModel del historial.
 - No implementar su UiState.
 - No implementar la interfaz definitiva del historial.
-- No implementar la lógica de filtrado.
+- No implementar la lógica de ordenación ni de filtrado del historial.
+- No integrar las acciones de edición y eliminación en la pantalla definitiva del historial; esa integración corresponde al alumno. El acceso a datos, la edición mediante el formulario y el diálogo reutilizable ya están preparados.
 - Preparar únicamente los métodos de acceso a datos, los repositorios y una pantalla provisional que permita la navegación.
 
 ## Comandos de compilación y pruebas (Windows PowerShell)

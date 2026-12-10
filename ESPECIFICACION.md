@@ -1,11 +1,12 @@
 # Especificación: Football Tracker
 
-Autor: David Garrido Quiles · Versión: 1.1 · Fecha: 10/12/2026
+Autor: David Garrido Quiles · Versión: 1.2 · Fecha: 10/12/2026
 
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 1.0 | Anterior al 10/12/2026 | Especificación inicial. |
 | 1.1 | 10/12/2026 | Adaptación a la guía de la unidad. Se identifican los requisitos, pantallas, diálogos y pruebas, y se detallan el alcance, la persistencia, las validaciones y la arquitectura. |
+| 1.2 | 10/12/2026 | Se completa la lista de comprobación de la guía y se precisa el formato real de los CSV. |
 
 ## 1. Descripción
 
@@ -73,7 +74,7 @@ Una victoria tiene más goles a favor que en contra. Un empate tiene el mismo n�
 | Historial exportado | CSV en el destino elegido en el selector de archivos | Permite conservar una copia fuera de la app. |
 | Formulario sin guardar, filtro y diálogos | Estado de la pantalla o UiState | Son datos temporales de la interacción. |
 
-Se lee `equipos.csv` con una fila por rival en formato `id;nombre` cuando la tabla de equipos está vacía. El CSV exportado se propone como `partidos.csv` y contiene una fila por partido del historial completo con el rival, la fecha, la condición de local o visitante y el marcador. La lectura y la escritura de los ficheros se ejecutan fuera del hilo principal.
+Se lee `equipos.csv`, sin cabecera y con una fila por rival en formato `id;nombre`, cuando la tabla de equipos está vacía. Se ignoran las líneas sin un identificador entero y un nombre válido. El CSV exportado se propone como `partidos.csv` y contiene una fila por partido del historial completo. Usa el separador `;` y la cabecera `id;equipoRival;fecha;esLocal;golesFavor;golesContra;resultado`. La fecha se escribe en formato `dd/MM/yyyy`, la condición como `Local` o `Visitante` y el resultado como `VICTORIA`, `EMPATE` o `DERROTA`. La lectura y la escritura de los ficheros se ejecutan fuera del hilo principal.
 
 ## 6. Pantallas y navegación
 
@@ -144,7 +145,20 @@ Muestra rival, fecha, condición de local o visitante, marcador y resultado de c
 | PA-10 | RF-07, RF-08 | Abres un historial vacío o eliges un filtro sin coincidencias. | Aparece M-01. |
 | PA-11 | RF-09, RF-06 | En el historial editas una victoria 2-1, la cambias a 1-1 y confirmas. | Se actualiza el mismo partido y las estadísticas pasan a contar ese resultado como empate. |
 | PA-12 | RF-10, RF-06 | Intentas eliminar un partido, cancelas y después repites y confirmas. | Al cancelar permanece. Al confirmar desaparece y se actualizan las estadísticas. |
-| PA-13 | RF-12 | Exportas con varios partidos registrados y abres el fichero elegido. | El CSV contiene todos los partidos con sus datos. |
+| PA-13 | RF-12 | Exportas con varios partidos registrados y abres el fichero elegido. | El CSV contiene todos los partidos con la cabecera y los datos definidos en el apartado 5, incluido el resultado. |
 | PA-14 | RF-11 | Seleccionas Claro, Oscuro y Sistema. Cierras y reabres con Oscuro seleccionado. | La interfaz aplica cada opción y conserva Oscuro al reabrir. |
 | PA-15 | RF-03, RF-13 | Guardas un partido, cierras la app y vuelves a abrir el formulario. | El partido sigue guardado y el último rival aparece seleccionado para un nuevo registro. |
 | PA-16 | RF-03 | Giras el dispositivo con el formulario a medio rellenar. | Los datos introducidos se mantienen. |
+
+## Lista de comprobación final de la especificación
+
+- [x] Tiene los 10 apartados y la tabla de versiones.
+- [x] Cada requisito tiene identificador, prioridad y se puede comprobar.
+- [x] La funcionalidad hecha a mano está marcada como [A MANO] (RF-07 y RF-08).
+- [x] Los RF imprescindibles cubren Room (insertar, leer y borrar), DataStore, ficheros, dos pantallas o más, menú, diálogo de confirmación y validación.
+- [x] Cada campo tiene tipo y restricciones; los valores fijos tienen una lista cerrada.
+- [x] No se guardan los resultados ni las estadísticas que se pueden calcular.
+- [x] Cada dato persistente indica dónde se guarda y por qué; cada fichero, su formato y ubicación.
+- [x] Cada diálogo de confirmación tiene una opción para cancelar.
+- [x] Hay al menos una prueba por cada RF imprescindible y pruebas de casos límite.
+- [x] Se mantiene la arquitectura y las tecnologías trabajadas en clase.
