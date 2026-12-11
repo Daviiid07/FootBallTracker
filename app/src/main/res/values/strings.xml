@@ -71,4 +71,9 @@
     <string name="eliminar_partido_titulo">Eliminar partido</string>
     <string name="eliminar_partido_mensaje">¿Seguro que quieres eliminar el partido contra %1$s? Esta acción no se puede deshacer.</string>
     <string name="accion_eliminar">Eliminar</string>
+
+    <!-- Hecho antes del clip 4, revisar para luego explicar -->
+    <string name="filtro_todos">Todos</string>
+    <string name="accion_editar">Editar</string>
+    <string name="historial_vacio">No hay partidos que mostrar.</string>
 </resources>

@@ -14,6 +14,7 @@ interface PartidoDao {
         SELECT p.*, e.nombre AS nombreEquipoRival
         FROM partidos p
         INNER JOIN equipos e ON e.id = p.equipoRivalId
+        ORDER BY p.fecha DESC, p.id
         """
     )
     fun observarPartidosConEquipo(): Flow<List<PartidoConEquipo>>
